@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.x'
+          go-version: '1.27.x'
           cache: true
       - run: make build
       - run: make test
@@ -30,13 +30,13 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.x'
+          go-version: '1.27.x'
           cache: true
       - run: go mod verify && go vet ./...
       - uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.12.2
-      # Go 1.26 `go fix` bundles the modernize suite; -diff exits non-zero on any change.
+          version: v2.15.0
+      # Go 1.27 `go fix` bundles the modernize suite; -diff exits non-zero on any change.
       - name: modernize
         run: go fix -diff ./...
 
@@ -46,6 +46,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.x'
+          go-version: '1.27.x'
+          check-latest: true
           cache: true
       - run: make vuln
